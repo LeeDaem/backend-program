@@ -9,16 +9,43 @@
 </head>
 <body>
     <h1>타임리프 익히기</h1>
-    <p></p>
-    <div>
-        <p th:text="${person.name}">이름</p>
-        <p th:text="${person.age}">나이</p>
+<!--    타임리프 내장 유틸리티 객체(#temporals)를 호출할 때는 반드시 # 기호를 붙여야 함 -->
+<!--    #temporals는 포맷팅 도구일 뿐 날짜 데이터를 스스로 갖고 있지 않으므로,-->
+<!--    컨트롤러에서 Model에 today(LocalDate) 객체를 추가하지 않으면 사용할 수 없음-->
+<!--    컨트롤러의 Model에서 전달받은 today 객체를 지정된 날짜 포맷으로 출력함-->
+    <p th:text="${#temporals.format(today, 'yyyy-MM-dd')}"></p>
+<!--    <div>-->
+<!--        <p th:text="${person.name}">이름</p>-->
+<!--        <p th:text="${person.age}">나이</p>-->
+<!--        <p >취미</p>-->
+<!--        <ul>-->
+<!--&lt;!&ndash;        pan태그가 li태그 안에 있어서 li태그에 th:text를 넣으면 대표취미가 출력되지 않아-->
+<!--            li태그에서 반복문을 돌리고 새로운 span태그에 출력문을 따로 둬서 덮어씌우지 못하게 함 &ndash;&gt;-->
+<!--&lt;!&ndash;        자바로 치면 li태그가 for문 span태그는 반복문 안 출력(System.out.print / th:text="${}") / 조건(if문 / th:if="${})-->
+<!--            &ndash;&gt;-->
+<!--            <li th:each="hobby:${person.hobbies}">-->
+<!--                <span th:text="${hobby}"></span>-->
+<!--                <span th:if="${hobby == '요리'}">(대표 취미)</span>-->
+<!--            </li>-->
+<!--        </ul>-->
+<!--    </div>-->
+
+
+    <div th:object="${person}">
+<!--        *는 오브젝트로 지정된 객체 내부에 있는 멤버 변수에 접근하는 표현식-->
+        <p th:text="*{name}">이름</p>
+        <p th:text="*{age}">나이</p>
         <p >취미</p>
         <ul>
-            <li>요리 유튜브</li>
-            <span>(대표 취미)</span>
+            <li th:each="hobby:*{hobbies}">
+                <span th:text="${hobby}"></span>
+                <span th:if="${hobby == '요리'}">(대표 취미)</span>
+            </li>
         </ul>
     </div>
-    <a href="">글보기</a>
+<!--    <a href="/api/articles">글보기</a>-->
+<!--    url을 사용할때는 @{...}를 사용해야함-->
+<!--    경로의 {id} 자리에 괄호 안의 값을 대입하여 동적 URL을 생성함 (person.blogId가 1이면 /api/articles/1이 됨)-->
+    <a th:href="@{/api/articles/{id}(id = ${person.blogId})}">글보기</a>
 </body>
 </html>
