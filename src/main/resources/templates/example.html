@@ -40,12 +40,20 @@
             <li th:each="hobby:*{hobbies}">
                 <span th:text="${hobby}"></span>
                 <span th:if="${hobby == '요리'}">(대표 취미)</span>
+<!--                <span th:unless="${hobby=='요리'}">(일반 취미)</span>-->
+                <span th:if="${hobby != '요리'}">(일반 취미)</span>
             </li>
         </ul>
+<!--        1번글 보기-->
+        <a th:href="@{/api/articles/{id}(id = *{blogId})}">
+            <span th:text="*{blogId}"></span>번</a>
+<!--        2번글 보기-->
+        <a th:href="@{/api/articles/{id}(id = *{blogId} + 1)}">
+            <span th:text="*{blogId + 1}"></span>번</a>
     </div>
 <!--    <a href="/api/articles">글보기</a>-->
 <!--    url을 사용할때는 @{...}를 사용해야함-->
 <!--    경로의 {id} 자리에 괄호 안의 값을 대입하여 동적 URL을 생성함 (person.blogId가 1이면 /api/articles/1이 됨)-->
-    <a th:href="@{/api/articles/{id}(id = ${person.blogId})}">글보기</a>
+<!--    <a th:href="@{/api/articles/{id}(id = ${person.blogId})}">글보기</a>-->
 </body>
 </html>
