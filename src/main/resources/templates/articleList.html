@@ -1,5 +1,5 @@
 <!doctype html>
-<!--타임리프(Thymeleaf) 템플릿 엔진 문법을 활성화하기 위한 네임스페이스 선언-->
+<!-- 타임리프(Thymeleaf) 템플릿 엔진 문법을 활성화하기 위한 네임스페이스 선언 -->
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -7,33 +7,35 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>블로그 글 목록</title>
-<!--     부트스트랩(Bootstrap) 5.3.8 CSS 스타일시트 CDN 연결 -->
+    <!-- 부트스트랩(Bootstrap) 5.3.8 CSS 스타일시트 CDN 연결 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
           crossorigin="anonymous">
 </head>
 <body>
-<!--    상단 배너 영역: 부트스트랩 유틸리티 클래스(패딩, 하단 여백, 가운데 정렬, 밝은 배경) 적용-->
-    <div class="p-5 mb-5 text-center bg-light">
-        <h1 class="mb-3">My Blog</h1>
-        <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
-    </div>
-    <div class="container">
-<!--        컨트롤러의 Model에 담긴 articles 리스트를 순회하며 게시글 수만큼 div 블록을 반복 생성함-->
-        <div class="row-6" th:each="article : ${articles}">
-            <div class="card">
-<!--                게시글 번호(id) 등이 들어갈 수 있는 카드 상단 헤더 영역-->
-                <div class="card-header"></div>
-                <div class="card-body">
-<!--                    현재 반복 중인 article 객체의 title(제목) 값을 태그 내부 텍스트로 출력함-->
-                    <h5 class="card-title" th:text="${article.title}"></h5>
-<!--                    현재 반복 중인 article 객체의 content(내용) 값을 태그 내부 텍스트로 출력함-->
-                    <p class="card-text" th:text="${article.content}"></p>
-<!--                    상세 페이지 이동 버튼: 타임리프 동적 링크를 적용하려면 th:href="@{/articles/{id}(id=${article.id})}" 형태로 수정해야 함-->
-                    <a class="btn btn-primary" href="@{}">작성글 보러가기</a>
-                </div>
+<!-- 상단 배너 영역: 부트스트랩 유틸리티 클래스(패딩, 하단 여백, 가운데 정렬, 밝은 배경) 적용 -->
+<div class="p-5 mb-5 text-center bg-light">
+    <h1 class="mb-3">My Blog</h1>
+    <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
+</div>
+<div class="container">
+    <!-- 컨트롤러의 Model에 담긴 articles 리스트를 순회하며 게시글 수만큼 div 블록을 반복 생성함 -->
+    <div class="row-6" th:each="article : ${articles}">
+        <!-- 현재 반복 중인 article 객체를 기준 객체로 지정하여 하위 태그에서 *{필드명}으로 간편하게 접근하도록 설정함 -->
+        <div class="card" th:object="${article}">
+            <!-- 게시글 번호(id) 등이 들어갈 수 있는 카드 상단 헤더 영역 (필요 시 th:text="*{id}" 추가 가능) -->
+            <div class="card-header"></div>
+            <div class="card-body">
+                <!-- th:object로 지정된 article 객체의 title(제목) 필드를 선택 변수 표현식(*{...})으로 출력함 -->
+                <h5 class="card-title" th:text="*{title}"></h5>
+                <!-- article 객체의 content(내용)를 출력하며, 한 줄을 초과하는 긴 텍스트는 줄바꿈 없이 말줄임표(...)로 생략 처리함 -->
+                <p class="card-text" style="text-overflow:ellipsis; overflow: hidden; white-space: nowrap"
+                   th:text="*{content}"></p>
+                <!-- 타임리프 링크 표현식(@{...})을 사용해 경로의 {id} 자리에 현재 객체의 id 값을 바인딩한 상세 페이지 이동 버튼 생성함 -->
+                <a th:href="@{/articles/{id}(id = *{id})}" class="btn btn-primary">작성글 보러가기</a>
             </div>
         </div>
     </div>
+</div>
 </body>
 </html>

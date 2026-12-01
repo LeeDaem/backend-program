@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- 한국어 문서 설정 및 타임리프(Thymeleaf) 템플릿 엔진 문법 활성화를 위한 네임스페이스 선언 -->
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>게시글</title>
+    <!-- 부트스트랩(Bootstrap) 5.3.9 CSS 스타일시트 CDN 연결 -->
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet">
+    <!-- 부트스트랩 5.3.9 JavaScript 번들(Popper 포함) CDN 연결 -->
+    <script crossorigin="anonymous"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 브라우저의 기본 favicon.ico 자동 요청으로 인한 404 에러 로그를 방지하기 위한 빈 아이콘 데이터 설정 -->
+    <link href="data:," rel="icon"/>
+</head>
+<body>
+<!-- 상단 배너 영역: 패딩(p-5), 하단 여백(mb-5), 가운데 정렬(text-center), 밝은 배경(bg-light) 적용 -->
+<div class="p-5 mb-5 text-center bg-light">
+    <h1 class="mb-3">My Blog</h1>
+    <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- 화면 너비의 8/12(약 66.7%) 영역을 차지하는 메인 게시글 컬럼 -->
+        <div class="col-lg-8">
+            <!-- 컨트롤러의 Model에서 전달받은 article 객체를 기준 객체로 지정하여 하위 태그에서 *{필드명}으로 간편하게 접근함 -->
+            <article th:object="${article}">
+                <header class="mb-4">
+                    <!-- th:object로 지정된 article 객체의 title(제목) 필드를 굵은 글씨(fw-bolder)로 출력함 -->
+                    <h1 class="fw-bolder" th:text="*{title}"></h1>
+                    <!-- 타임리프 유틸리티 객체(#temporals)로 현재 시각을 생성(createNow)한 뒤 'yyyy-MM-dd hh:mm' 포맷으로 출력함 -->
+                    <div class="text-muted fst-italic mb-2"
+                         th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd hh:mm')}"></div>
+                </header>
+                <section class="mb-5">
+                    <!-- article 객체의 content(본문 내용) 필드를 출력함 -->
+                    <p class="fs-5 mb-4" th:text="*{content}"></p>
+                </section>
+                <!-- 게시글 수정 및 삭제 동작을 수행할 버튼 영역 -->
+                <button class="btn btn-primary btn-sm">수정</button>
+                <button class="btn btn-secondary btn-sm">삭제</button>
+            </article>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -27,9 +27,9 @@ public class BlogService {
 
 
     // 특정 블로그 글 조회
-    public Article getById(Long id) throws IllegalAccessException {
+    public Article getById(Long id) {
         return blogRepository.findById(id)
-                .orElseThrow(() -> new IllegalAccessException("not found: " + id));
+                .orElseThrow(() -> new IllegalArgumentException("not found: " + id));
     }
 
     // 특정 블로그 글 삭제
