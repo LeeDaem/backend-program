@@ -27,23 +27,30 @@
         <div class="col-lg-8">
             <!-- 컨트롤러의 Model에서 전달받은 article 객체를 기준 객체로 지정하여 하위 태그에서 *{필드명}으로 간편하게 접근함 -->
             <article th:object="${article}">
+                <!-- 자바스크립트(article.js)에서 삭제 API(/api/articles/{id}) 호출 시 사용할 게시글 고유 번호(id)를 숨김 필드로 보관함 -->
+                <input type="hidden" id="article-id" th:value="*{id}">
                 <header class="mb-4">
                     <!-- th:object로 지정된 article 객체의 title(제목) 필드를 굵은 글씨(fw-bolder)로 출력함 -->
                     <h1 class="fw-bolder" th:text="*{title}"></h1>
-                    <!-- 타임리프 유틸리티 객체(#temporals)로 현재 시각을 생성(createNow)한 뒤 'yyyy-MM-dd hh:mm' 포맷으로 출력함 -->
+                    <!-- 타임리프 리터럴 대체(|...|)와 #temporals 유틸리티를 사용하여 게시글 작성일시(createdAt)를 'yyyy-MM-dd HH:mm' 형식으로 출력함 -->
                     <div class="text-muted fst-italic mb-2"
-                         th:text="${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd hh:mm')}"></div>
+                         th:text="|Posted on *{#temporals.format(createdAt, 'yyyy-MM-dd HH:mm')}|"></div>
                 </header>
                 <section class="mb-5">
                     <!-- article 객체의 content(본문 내용) 필드를 출력함 -->
                     <p class="fs-5 mb-4" th:text="*{content}"></p>
                 </section>
-                <!-- 게시글 수정 및 삭제 동작을 수행할 버튼 영역 -->
-                <button class="btn btn-primary btn-sm">수정</button>
-                <button class="btn btn-secondary btn-sm">삭제</button>
+                <!-- 클릭 시 현재 게시글의 id를 쿼리 파라미터(?id=...)로 담아 수정 폼 페이지(/new-article)로 이동하는 버튼 -->
+                <button th:onclick="|location.href='@{/new-article?id={articleId}(articleId = *{id})}'|"
+                        type="button" class="btn btn-primary btn-sm">수정</button>
+                <!-- 자바스크립트(article.js)에서 클릭 이벤트를 감지하여 게시글 삭제 요청을 보낼 삭제 버튼 -->
+                <button id="delete-btn" type="button" class="btn btn-secondary btn-sm">삭제</button>
             </article>
         </div>
     </div>
 </div>
+
+<!-- 삭제 버튼 클릭 이벤트 등 게시글 상세 페이지의 동적 처리를 담당하는 외부 자바스크립트 파일 연결 -->
+<script src="/article.js"></script>
 </body>
 </html>

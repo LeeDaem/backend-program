@@ -2,9 +2,12 @@
 <!-- 타임리프(Thymeleaf) 템플릿 엔진 문법을 활성화하기 위한 네임스페이스 선언 -->
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <!-- 문자 인코딩 방식을 UTF-8로 설정함 -->
     <meta charset="UTF-8">
+    <!-- 모바일 및 다양한 기기 화면 크기에 맞춰 뷰포트 너비와 초기 배율을 설정함 -->
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <!-- 인터넷 익스플로러(IE)에서 최신 렌더링 엔진으로 동작하도록 호환성 모드를 지정함 -->
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>블로그 글 목록</title>
     <!-- 부트스트랩(Bootstrap) 5.3.8 CSS 스타일시트 CDN 연결 -->
@@ -28,9 +31,8 @@
             <div class="card-body">
                 <!-- th:object로 지정된 article 객체의 title(제목) 필드를 선택 변수 표현식(*{...})으로 출력함 -->
                 <h5 class="card-title" th:text="*{title}"></h5>
-                <!-- article 객체의 content(내용)를 출력하며, 한 줄을 초과하는 긴 텍스트는 줄바꿈 없이 말줄임표(...)로 생략 처리함 -->
-                <p class="card-text" style="text-overflow:ellipsis; overflow: hidden; white-space: nowrap"
-                   th:text="*{content}"></p>
+                <!-- 목록 화면에서는 본문 내용을 노출하지 않도록 th:text 바인딩을 의도적으로 제외하고 레이아웃 영역만 유지함 -->
+                <p class="card-text" style="text-overflow:ellipsis; overflow: hidden; white-space: nowrap"></p>
                 <!-- 타임리프 링크 표현식(@{...})을 사용해 경로의 {id} 자리에 현재 객체의 id 값을 바인딩한 상세 페이지 이동 버튼 생성함 -->
                 <a th:href="@{/articles/{id}(id = *{id})}" class="btn btn-primary">작성글 보러가기</a>
             </div>

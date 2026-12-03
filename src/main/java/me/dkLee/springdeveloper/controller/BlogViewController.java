@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -44,5 +45,22 @@ public class BlogViewController {
         model.addAttribute("article", new ArticleViewResponse(article));
         // resources/templates/articleView.html 템플릿 파일을 찾아 렌더링하도록 뷰 이름 반환함
         return "articleView";
+    }
+
+    // 클라이언트의 GET /new-article 요청(신규 글 등록 또는 기존 글 수정 페이지)을 처리하는 메서드 매핑
+    // 쿼리 파라미터(?id=...)는 선택 사항(required = false)이므로 값이 넘어오지 않으면 id에 null이 할당됨
+    @GetMapping("/new-article")
+    public String newArticle(@RequestParam(required = false) Long id, Model model) {
+        if (id == null) {
+            // id 파라미터가 없는 경우 신규 글 등록 페이지 요청으로 판단하여 비어 있는 기본 DTO 객체를 Model에 담음
+            model.addAttribute("article", new ArticleViewResponse());
+        } else {
+            // id 파라미터가 전달된 경우 기존 글 수정 페이지 요청으로 판단하여 DB에서 해당 게시글을 조회함
+            Article article = blogService.getById(id);
+            // 조회한 기존 게시글 데이터를 담은 DTO 객체를 Model에 전달해 입력 폼에 기존 제목과 내용이 채워지도록 함
+            model.addAttribute("article", new ArticleViewResponse(article));
+        }
+        // resources/templates/newArticle.html 템플릿 파일을 찾아 렌더링하도록 뷰 이름 반환함
+        return "newArticle";
     }
 }
